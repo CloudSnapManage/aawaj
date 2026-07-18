@@ -1,0 +1,10 @@
+{
+  "name": "CivicPulse",
+  "description": "Community Issue & Utility Outage Reporting Platform for local municipalities.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

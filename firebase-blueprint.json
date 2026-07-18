@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "CivicIssue": {
+      "title": "Civic Issue",
+      "description": "A reported civic issue or utility outage",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Road", "Electricity", "Water", "Waste", "Other"] },
+        "status": { "type": "string", "enum": ["Submitted", "Under Review", "In Progress", "Resolved"] },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "addressText": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "upvotes": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "description", "category", "status", "latitude", "longitude", "addressText", "upvotes", "createdAt"]
+    },
+    "Authority": {
+      "title": "Concerned Authority",
+      "description": "An administrative or utility department login with scoped access",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string", "enum": ["Road", "Electricity", "Water", "Drainage", "Other", "All"] },
+        "ward": { "type": "number" },
+        "role": { "type": "string", "enum": ["admin", "authority"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "department", "ward", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "issues/{issueId}": {
+      "schema": "CivicIssue",
+      "description": "Collection of all public civic issues"
+    },
+    "authorities/{uid}": {
+      "schema": "Authority",
+      "description": "Collection of registered administrative and department roles"
+    }
+  }
+}

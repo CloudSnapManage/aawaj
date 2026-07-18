@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans Devanagari", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Natural Tones custom color palette */
+  --color-primary: #5A5A40;
+  --color-primary-dark: #454530;
+  --color-primary-light: #6E6E53;
+  --color-backdrop: #F9F9F7;
+  --color-charcoal: #3D3D35;
+  --color-charcoal-dark: #2C2C25;
+  --color-terracotta: #F27D26;
+  --color-stone: #E5E5E0;
+  --color-stone-light: #F2F2EF;
+  --color-sage: #F0F2EB;
+  --color-muted: #8E9285;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
+
+/* Leaflet map container custom styles */
+.leaflet-container {
+  font-family: inherit !important;
+  z-index: 10;
+}
+
+/* High-fidelity custom styles for Leaflet popups to replace old-fashioned browser defaults */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  padding: 4px !important;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1) !important;
+  border: 1px solid var(--color-stone) !important;
+  background-color: #ffffff !important;
+}
+
+.leaflet-popup-content {
+  margin: 8px 10px !important;
+  line-height: inherit !important;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff !important;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+}
+
+.leaflet-popup-close-button {
+  top: 8px !important;
+  right: 8px !important;
+  color: var(--color-muted) !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--color-charcoal) !important;
+  background: transparent !important;
+}
+
